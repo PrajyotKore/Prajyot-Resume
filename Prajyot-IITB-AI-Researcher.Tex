@@ -1,0 +1,183 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,bottom=0.6in,left=0.55in,right=0.55in,top=0.6in]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{tabularx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{textcomp}
+\usepackage{makecell}
+
+% Color definitions
+\usepackage[usenames,dvipsnames]{color}
+\definecolor{myblue}{RGB}{10,0,254}
+\definecolor{mygrey}{gray}{0.95}
+\definecolor{darkgrey}{gray}{0.3}
+
+% Font settings
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+% Section formatting
+\titleformat{\section}{\large\bfseries\color{myblue}\uppercase}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{14pt}{8pt}
+
+% Custom commands
+\newcommand{\resitem}[1]{\item[\textcolor{myblue}{$\bullet$}] #1 \vspace{-3pt}}
+\newcommand{\experienceheader}[3]{
+  \noindent\textbf{\large #1} \hfill \textit{#2}\\
+  \vspace{-2pt}
+  \textcolor{darkgrey}{#3}
+  \vspace{2pt}
+}
+
+% Page settings
+\pagenumbering{gobble}
+\setlength{\parindent}{0pt}
+\raggedbottom
+
+\begin{document}
+
+% ========== HEADER ==========
+\begin{center}
+    {\Huge\bfseries\scshape Prajyot Kore}\\[8pt]
+    \textcolor{darkgrey}{\large Senior AI Engineer $|$ Machine Learning Researcher}\\[10pt]
+    
+    \small
+    \textbf{Phone:} +91-9579545875 \hspace{0.3cm}$|$\hspace{0.3cm}
+    \href{mailto:pakore1999@gmail.com}{\textbf{Email:} pakore1999@gmail.com} \hspace{0.3cm}$|$\hspace{0.3cm}
+    \href{https://linkedin.com/in/prajyot-kore-3b0654199}{\textbf{LinkedIn:} linkedin.com/in/prajyot-kore} \hspace{0.3cm}$|$\hspace{0.3cm}
+    \href{https://github.com/PrajyotKore}{\textbf{GitHub:} github.com/PrajyotKore}
+\end{center}
+
+% ========== PROFESSIONAL SUMMARY ==========
+\vspace{-5pt}
+\begin{center}
+\colorbox{mygrey}{
+\begin{minipage}{0.98\textwidth}
+\vspace{4pt}
+\centering
+\small
+Senior AI Engineer specializing in \textbf{Generative AI}, \textbf{Agentic Systems}, and \textbf{Reinforcement Learning}. Proven track record in building production-scale ML systems with expertise in \textbf{LLM Agents}, \textbf{RLHF}, and \textbf{Mathematical Optimization}. Strong foundation in \textbf{Statistical Learning} and \textbf{Deep Learning} from IIT Bombay.
+\vspace{4pt}
+\end{minipage}
+}
+\end{center}
+
+% ========== EDUCATION ==========
+\section*{Education}
+\vspace{-5pt}
+
+\begin{center}
+\begin{tabular}{@{}p{2.2cm}p{5.8cm}p{3.5cm}p{2cm}p{1.5cm}@{}}
+\toprule
+\textbf{Degree} & \textbf{Specialization} & \textbf{Institute} & \textbf{Year} & \textbf{GPA} \\ 
+\midrule
+M.Sc. & Applied Statistics \& Informatics & \textbf{IIT Bombay} & 2022--2024 & 7.03/10 \\ 
+B.Sc. & Statistics & Shivaji University & 2018--2021 & \textbf{9.18/10}\\
+& & & &  \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ========== PROFESSIONAL EXPERIENCE ==========
+\section*{Professional Experience}
+
+\experienceheader{AI Engineer -- Multi-Agent Systems}{Nov 2024 -- Present}{Anaptyss $|$ CovenAce IP -- Legal Tech Platform}
+
+\vspace{-8pt}
+\begin{itemize}[itemsep=-1mm, leftmargin=*]
+\resitem{Architected end-to-end \textbf{multi-agent platform} using \textbf{Google Agent Development Kit (ADK)} and LLMs for autonomous covenant extraction from legal documents, processing 1000+ credit agreements}
+\resitem{Engineered \textbf{self-correcting validation system} with parallel agent architecture, achieving \textbf{94.47\% accuracy} and \textbf{0.93 recall} in entity classification while maintaining 98\% consistency across document types}
+\resitem{Optimized inference pipeline with \textbf{batch processing and caching strategies}, reducing latency by \textbf{97\% (5 hours → 10 minutes)} and enabling real-time compliance monitoring for financial institutions}
+\resitem{Designed \textbf{prompt optimization framework} with aspect-based feedback mechanisms, improving extraction F1-score by 12\% across diverse covenant types}
+\end{itemize}
+
+\vspace{6pt}
+\experienceheader{ML Engineer -- Computer Vision \& Optimization}{Jun 2024 -- Oct 2024}{Ripik.AI $|$ Industrial AI Solutions}
+
+\vspace{-8pt}
+\begin{itemize}[itemsep=-1mm, leftmargin=*]
+\resitem{Compressed \textbf{Segment Anything Model (SAM)} for edge deployment using \textbf{ONNX quantization and structured pruning}, reducing VRAM by \textbf{43\%} and inference latency by \textbf{32\%} while maintaining 95\% accuracy}
+\resitem{Deployed production \textbf{YOLOv8 fire detection system} on AWS EC2 with \textbf{real-time video processing}, achieving \textbf{85\% mAP@50} through synthetic data augmentation and temporal consistency filtering}
+\resitem{Built \textbf{hybrid optimization engine} combining Genetic Algorithms and Linear Programming for manufacturing scheduling, increasing client operational efficiency by \textbf{18\%} and net profit by \textbf{5\%}}
+\resitem{Implemented \textbf{MLOps pipeline} with Docker and AWS for model versioning, A/B testing, and automated deployment}
+\end{itemize}
+
+\vspace{6pt}
+\experienceheader{Research Intern -- Multimodal Emotion AI}{May 2023 -- Jun 2023}{I'mBesideYou, Japan $|$ \textit{Awarded Letter of Recommendation}}
+
+\vspace{-8pt}
+\begin{itemize}[itemsep=-1mm, leftmargin=*]
+\resitem{Developed \textbf{multimodal late-fusion architecture} combining \textbf{BERT (text)} and \textbf{Wav2Vec2.0 (audio)} for inner emotion recognition, achieving \textbf{93\% accuracy} on Japanese emotional speech dataset}
+\resitem{Implemented \textbf{ROI-based facial landmark extraction} pipeline for video analysis with temporal modeling, achieving \textbf{0.91 micro-F1} and reducing false positives by 23\%}
+\resitem{Conducted ablation studies on fusion strategies (early vs. late) and published findings in internal research reports}
+\end{itemize}
+
+% ========== TECHNICAL SKILLS ==========
+\section*{Technical Skills}
+
+\vspace{-3pt}
+\begin{itemize}[itemsep=2pt, leftmargin=*, label={}]
+\item \textbf{AI/ML Specialization:} RLHF (PPO, DPO, RLAIF), LLM Agents (ReAct, ReWOO), Reward Modeling, Transformers, Diffusion Models, RAG
+\item \textbf{Deep Learning:} PyTorch, TensorFlow, HuggingFace (transformers, trl, peft), JAX, ONNX, TensorRT
+\item \textbf{LLM \& Agents:} LangChain, LlamaIndex, LangGraph, Google ADK, DSPy, Semantic Kernel
+\item \textbf{Optimization:} Convex Optimization, Genetic Algorithms, Linear Programming, Model Compression, Quantization
+\item \textbf{Computer Vision:} OpenCV, YOLO, SAM, Detectron2, Albumentations, Medical Imaging (WSI)
+\item \textbf{MLOps \& Tools:} Docker, AWS (EC2, S3, Lambda), Git, WandB, MLflow, ChromaDB, FAISS
+\item \textbf{Programming:} Python (Expert), SQL, R, C++, LaTeX, Bash
+\end{itemize}
+
+% ========== RESEARCH & PROJECTS ==========
+\section*{Research \& Key Projects}
+
+\noindent\textbf{\large MAP-Boosting: Multi-Agent Prompt Optimization} \hfill \textit{Under Review}
+\vspace{-2pt}
+\begin{itemize}[itemsep=-1mm, leftmargin=*]
+\resitem{Proposed novel framework treating prompt optimization as \textbf{pseudo-gradient descent over discrete instruction space} using ensemble of specialized agents with weighted aspect-based feedback}
+\resitem{Designed \textbf{boosting-inspired failure mode prioritization} mechanism (frequency/complexity-weighted) to systematically address domain-specific weaknesses in LLM reasoning}
+\resitem{Achieved \textbf{SOTA performance}: \textbf{+11.7\% on AIME 2024}, \textbf{+10.6\% on SWE-bench Verified}, \textbf{+8.5\% on LiveCodeBench}, outperforming DSPy and OPRO baselines by significant margins}
+\resitem{Conducted comprehensive ablation studies on temperature sensitivity, agent architecture, and feedback mechanisms, demonstrating robustness across diverse reasoning tasks}
+\end{itemize}
+
+\vspace{4pt}
+\noindent\textbf{\large End-to-End RLHF Pipeline for LLM Alignment} \hfill \textit{Independent Research}
+\vspace{-2pt}
+\begin{itemize}[itemsep=-1mm, leftmargin=*]
+\resitem{Implemented complete \textbf{RLHF pipeline from scratch} using PyTorch and HuggingFace trl: Supervised Fine-Tuning (SFT), Reward Modeling, and Proximal Policy Optimization (PPO)}
+\resitem{Trained reward model on \textbf{Anthropic HH-RLHF dataset} using \textbf{Bradley-Terry loss}, achieving 87\% agreement with human preferences and 0.82 rank correlation}
+\resitem{Optimized policy with \textbf{PPO + adaptive KL-divergence penalties} to prevent reward hacking and mode collapse, improving helpfulness scores by 34\% while maintaining safety}
+\end{itemize}
+
+\vspace{4pt}
+\noindent\textbf{\large \href{https://drive.google.com/file/d/1BrcnbHcBg0XTYbEOrtGb9T_JFZIXOMl0/view?usp=drive_link}{RAG-Based Code Visualization System}} \hfill \textit{Jan 2025}
+\vspace{-2pt}
+\begin{itemize}[itemsep=-1mm, leftmargin=*]
+\resitem{Built \textbf{Retrieval-Augmented Generation system} with \textbf{ChromaDB} and \textbf{Gemini 2.0} to generate complex Manim animation code from natural language mathematical descriptions}
+\resitem{Designed \textbf{hierarchical chunking strategy} with semantic overlap to handle long contexts, enabling generation of mathematically accurate visualizations for calculus, linear algebra, and probability theory}
+\end{itemize}
+
+\vspace{4pt}
+\noindent\textbf{\large \href{https://docs.google.com/presentation/d/1-yBuJ45td7aBbAyVCF8HJqzPo_EqwTZV/edit?usp=drive_link&ouid=115684259765063232887&rtpof=true&sd=true}{Tumor Detection on Whole Slide Images (WSI)}} \hfill \textit{M.Sc. Project, IIT Bombay}
+\vspace{-2pt}
+\begin{itemize}[itemsep=-1mm, leftmargin=*]
+\resitem{Fine-tuned \textbf{KimiaNet} (histopathology-pretrained CNN) with DenseNet-121 backbone for multi-organ tumor detection on gigapixel WSIs, achieving 89\% AUC on test set}
+\resitem{Engineered preprocessing pipeline with \textbf{Reinhard color normalization} and \textbf{adaptive patch extraction}, enabling robust cross-organ generalization across kidney, breast, and colon tissues}
+\end{itemize}
+
+% ========== ACHIEVEMENTS ==========
+\section*{Scholastic Achievements}
+
+\vspace{-3pt}
+\begin{itemize}[itemsep=0mm, leftmargin=*]
+\resitem{\textbf{All India Rank 22} in GATE Statistics 2023 among 5,000+ candidates}
+\resitem{\textbf{All India Rank 69} in ISI M.Stat Entrance Examination 2022}
+\resitem{\textbf{University Topper} in B.Sc. Statistics with \textbf{9.18/10 CGPA} at Shivaji University}
+\resitem{Secured \textbf{97.8 percentile} in IIT JAM Statistics 2022}
+\end{itemize}
+
+\end{document}
