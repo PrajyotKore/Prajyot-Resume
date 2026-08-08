@@ -1,5 +1,5 @@
 \documentclass[10pt]{article}
-\usepackage[a4paper,bottom=0.6in,left=0.55in,right=0.55in,top=0.6in]{geometry}
+\usepackage[a4paper,bottom=0.55in,left=0.55in,right=0.55in,top=0.55in]{geometry}
 \usepackage{graphicx}
 \usepackage{amsmath}
 \usepackage{array}
@@ -11,33 +11,42 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{textcomp}
 \usepackage{makecell}
+\usepackage{xcolor}
 
 % Color definitions
-\usepackage[usenames,dvipsnames]{color}
-\definecolor{myblue}{RGB}{10,0,254}
-\definecolor{mygrey}{gray}{0.95}
-\definecolor{darkgrey}{gray}{0.3}
+\definecolor{myblue}{RGB}{10,60,180}
+\definecolor{mygrey}{gray}{0.93}
+\definecolor{darkgrey}{gray}{0.35}
+\definecolor{linegrey}{gray}{0.75}
 
 % Font settings
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 
-% ── Global spacing tokens ─────────────────────────────────────────────────────
-% Adjust these two values to compress / expand the whole document uniformly.
-\newlength{\blockgap}     \setlength{\blockgap}{5pt}    % between employer / project blocks
-\newlength{\headertolist} \setlength{\headertolist}{-6pt} % employer header → first bullet
-% ─────────────────────────────────────────────────────────────────────────────
+% Section formatting - Modernized heavy rule
+\titleformat{\section}{\large\bfseries\color{myblue}\uppercase}{}{0em}{}[\color{myblue}\rule{\linewidth}{1.2pt}]
+\titlespacing*{\section}{0pt}{8pt}{3pt}
 
-% Section formatting
-\titleformat{\section}{\large\bfseries\color{myblue}\uppercase}{}{0em}{}[\titlerule]
-\titlespacing*{\section}{0pt}{12pt}{6pt}
+% Custom commands for ATS & Scanning Efficiency
+\newcommand{\resitem}[1]{\item[\textcolor{myblue}{$\bullet$}] #1 \vspace{-2.5pt}}
+\newcommand{\tech}[1]{\textcolor{myblue}{\textbf{#1}}}
+\newcommand{\metric}[1]{\textcolor{myblue}{\textbf{#1}}}
 
-% Custom commands
-\newcommand{\resitem}[1]{\item[\textcolor{myblue}{$\bullet$}] #1 \vspace{-3pt}}
-% Fix 1: removed internal \vspace{2pt}; callers use \vspace{\headertolist} uniformly.
-\newcommand{\experienceheader}[3]{%
-  \noindent\textbf{\large #1} \hfill \textit{#2}\\[-2pt]%
-  \textcolor{darkgrey}{#3}%
+\newcommand{\companydivider}{%
+  \vspace{3pt}%
+  \noindent\textcolor{linegrey}{\rule{\linewidth}{0.4pt}}%
+  \vspace{3pt}%
+}
+
+% Product Card Header Command (Tightened Whitespace)
+\newcommand{\productcard}[3]{%
+  \noindent\hspace*{0.15cm}%
+  \colorbox{mygrey}{\parbox{\dimexpr\linewidth-0.3cm\relax}{%
+    \vspace{1pt}%
+    \textbf{\textcolor{black}{■ #1}} \hfill \textcolor{darkgrey}{\small #2}\\[0pt]%
+    \textcolor{darkgrey}{\small\textit{#3}}%
+    \vspace{1pt}%
+  }}%
 }
 
 % Page settings
@@ -49,10 +58,9 @@
 
 % ========== HEADER ==========
 \begin{center}
-    {\Huge\bfseries\scshape Prajyot Kore}\\[6pt]
-    \textcolor{darkgrey}{\large Senior AI Engineer $|$ Machine Learning Researcher}\\[8pt]
+    {\Huge\bfseries\scshape Prajyot Kore}\\[3pt]
+    \textcolor{darkgrey}{\large Senior AI Engineer $|$ Machine Learning Researcher}\\[4pt]
 
-    % Fix 2: reduced separator from \hspace{0.3cm} to \hspace{0.15cm}
     \small
     \textbf{Phone:} +91-9579545875 \hspace{0.15cm}$|$\hspace{0.15cm}
     \href{mailto:pakore1999@gmail.com}{\textbf{Email:} pakore1999@gmail.com} \hspace{0.15cm}$|$\hspace{0.15cm}
@@ -66,27 +74,25 @@
 \begin{center}
 \colorbox{mygrey}{
 \begin{minipage}{0.98\textwidth}
-\vspace{4pt}
-\centering
+\vspace{3pt}
 \small
-Senior AI Engineer specializing in \textbf{Generative AI}, \textbf{Agentic Systems}, and \textbf{Reinforcement Learning}. Proven track record in building production-scale ML systems with expertise in \textbf{LLM Agents}, \textbf{RLHF}, and \textbf{Mathematical Optimization}. Strong foundation in \textbf{Statistical Learning} and \textbf{Deep Learning} from IIT Bombay.
-\vspace{4pt}
+Senior AI Engineer with expertise in \tech{Agentic AI}, \tech{Multi-Agent Systems}, \tech{Reinforcement Learning}, and \tech{LLM Post-Training}, building enterprise-scale autonomous AI systems deployed across BFSI and Legal AI. Experienced in architecting production-grade AI platforms using, \tech{MCP}, \tech{A2A communication}, \tech{RLHF}, and distributed agent orchestration with a strong foundation in statistical learning from IIT Bombay.
+\vspace{3pt}
 \end{minipage}
 }
 \end{center}
 
 % ========== EDUCATION ==========
 \section*{Education}
-\vspace{-5pt}
+\vspace{-3pt}
 
 \begin{center}
-% Fix 3: removed phantom empty row between B.Sc. and \bottomrule
 \begin{tabular}{@{}p{2.2cm}p{5.8cm}p{3.5cm}p{2cm}p{1.5cm}@{}}
 \toprule
 \textbf{Degree} & \textbf{Specialization} & \textbf{Institute} & \textbf{Year} & \textbf{GPA} \\
 \midrule
 M.Sc. & Applied Statistics \& Informatics & \textbf{IIT Bombay} & 2022--2024 & 7.03/10 \\
-B.Sc. & Statistics & Shivaji University & 2018--2021 & \textbf{9.18/10}\\
+B.Sc. & Statistics & Shivaji University & 2018--2021 & \metric{9.18/10}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -94,118 +100,123 @@ B.Sc. & Statistics & Shivaji University & 2018--2021 & \textbf{9.18/10}\\
 % ========== PROFESSIONAL EXPERIENCE ==========
 \section*{Professional Experience}
 
-\experienceheader{AI Lead -- Multi-Agent Systems}{Nov 2024 -- Present}{Anaptyss $|$ Legal Tech \& BFSI AI Platform}
-
-% Fix 4-6: unified \headertolist gap; \\[-3pt] inline spacing; \quad tagline indent
-\vspace{\headertolist}
-\noindent\textbf{\href{https://www.anaptyss.com/ana/}{ANA \textemdash{} Control Testing Simplified}} \hfill \textcolor{darkgrey}{\small anaptyss.com/ana}\\[-3pt]
-\textcolor{darkgrey}{\small\textit{\quad Agentic orchestration. Hybrid supervisor/hierarchical conversational AI automating BFSI control testing across 7 steps with actor--critic validation.}}
-\vspace{-5pt}
-\begin{itemize}[itemsep=-1mm, leftmargin=*]
-\resitem{Architected a \textbf{FastMCP}-based hierarchical multi-agent platform with \textbf{Model Context Protocol (MCP)} and \textbf{Agent-to-Agent (A2A)} communication, enabling scalable orchestration of 17+ specialized agents for enterprise control testing}
-\resitem{Designed \textbf{context engineering} and hybrid \textbf{memory architecture} (session, episodic, and semantic) to support long-running agent workflows, adaptive planning, and cross-agent knowledge sharing across complex audit tasks}
-\resitem{Engineered resilient \textbf{long-running workflows} with checkpointing, recovery mechanisms, actor-critic validation, and \textbf{human-in-the-loop governance}, improving reliability for enterprise-scale autonomous execution}
-\end{itemize}
-
+% ANAPTYSS
+\vspace{1pt}
+\noindent\textbf{\Large ANAPTYSS} \hfill \textbf{Nov 2024 -- Present}\\[-1pt]
+\textcolor{darkgrey}{\textbf{AI Lead -- Multi-Agent Systems} $|$ Enterprise Agentic AI (Legal Tech \& BFSI)}
 \vspace{3pt}
-\noindent\textbf{\href{https://www.anaptyss.com/covenace/}{CovenAce \textemdash{} Covenant Extraction at Scale}} \hfill \textcolor{darkgrey}{\small anaptyss.com/covenace}\\[-3pt]
-\textcolor{darkgrey}{\small\textit{\quad Document intelligence. Self-correcting extraction pipeline for financial covenants from legal agreements at production scale.}}
-\vspace{-5pt}
-\begin{itemize}[itemsep=-1mm, leftmargin=*]
-\resitem{Engineered \textbf{self-correcting validation system} with parallel agent architecture, achieving \textbf{94.47\% accuracy} and \textbf{0.93 recall} in entity classification while maintaining 98\% consistency across document types}
-\resitem{Optimized \textbf{batch inference pipeline} with caching strategies, achieving \textbf{80--85\% faster processing} and up to \textbf{70\% cost reduction}, enabling real-time covenant monitoring for financial institutions}
+
+% ANA
+\productcard{ANA \textemdash{} Control Testing Simplified}{anaptyss.com/ana}{Agentic orchestration. Hybrid supervisor/hierarchical conversational AI automating BFSI control testing across 7 steps with actor--critic validation.}
+\vspace{1pt}
+\begin{itemize}[itemsep=-1.5mm, leftmargin=0.6cm, topsep=1pt]
+\resitem{Architected a \tech{FastMCP}-based hierarchical multi-agent platform with \tech{Model Context Protocol (MCP)} and \tech{Agent-to-Agent (A2A)} communication, enabling scalable orchestration of \metric{17+} specialized agents for enterprise control testing}
+\resitem{Designed \tech{context engineering} and hybrid \tech{memory architecture} (session, episodic, semantic) to support long-running agent workflows, adaptive planning, and cross-agent knowledge sharing across complex audit tasks}
+\resitem{Engineered resilient long-running workflows with checkpointing, recovery mechanisms, actor-critic validation, and human-in-the-loop governance, improving reliability for enterprise-scale autonomous execution}
 \end{itemize}
 
-\vspace{3pt}
-\noindent\textbf{\href{https://www.anaptyss.com/index-ai/}{Index AI \textemdash{} Multi-Agent Document Indexing}} \hfill \textcolor{darkgrey}{\small anaptyss.com/index-ai}\\[-3pt]
-\textcolor{darkgrey}{\small\textit{\quad Ensemble document indexing. OCR on combined-scan banking documents resolved by per-page majority voting across parallel agents.}}
-\vspace{-5pt}
-\begin{itemize}[itemsep=-1mm, leftmargin=*]
-\resitem{Built \textbf{ensemble multi-agent document indexing system} combining OCR on combined-scan banking documents with N parallel classification and segmentation agents per page}
-\resitem{Resolved per-page classification via \textbf{majority voting}, achieving \textbf{98\% accuracy} on synthetic silver dataset across diverse banking document types}
+\vspace{2pt}
+
+% CovenAce
+\productcard{CovenAce \textemdash{} Covenant Extraction at Scale}{anaptyss.com/covenace}{Document intelligence. Self-correcting extraction pipeline for financial covenants from legal agreements at production scale.}
+\vspace{1pt}
+\begin{itemize}[itemsep=-1.5mm, leftmargin=0.6cm, topsep=1pt]
+\resitem{Engineered self-correcting validation system with parallel agent architecture, achieving \metric{94.47\% accuracy} and \metric{0.93 recall} in entity classification while maintaining \metric{98\% consistency} across document types}
+\resitem{Optimized batch inference pipeline with caching strategies, achieving \metric{80--85\% faster processing} and up to \metric{70\% cost reduction}, enabling real-time covenant monitoring for financial institutions}
 \end{itemize}
 
-% Fix 7: inter-employer gap via \blockgap
-\vspace{\blockgap}
-\experienceheader{ML Engineer -- Computer Vision \& Optimization}{Jun 2024 -- Oct 2024}{Ripik.AI $|$ Industrial AI Solutions}
+\vspace{2pt}
 
-\vspace{\headertolist}
-\begin{itemize}[itemsep=-1mm, leftmargin=*]
-\resitem{Compressed \textbf{Segment Anything Model (SAM)} for edge deployment using \textbf{ONNX quantization and structured pruning}, reducing VRAM by \textbf{43\%} and inference latency by \textbf{32\%} while maintaining 95\% accuracy}
-\resitem{Deployed production \textbf{YOLOv8 fire detection system} on AWS EC2 with \textbf{real-time video processing}, achieving \textbf{85\% mAP@50} through synthetic data augmentation and temporal consistency filtering}
-\resitem{Built \textbf{hybrid optimization engine} combining Genetic Algorithms and Linear Programming for manufacturing scheduling, increasing client operational efficiency by \textbf{18\%} and net profit by \textbf{5\%}}
-\resitem{Implemented \textbf{MLOps pipeline} with Docker and AWS for model versioning, A/B testing, and automated deployment}
+% Index AI
+\productcard{Index AI \textemdash{} Multi-Agent Document Indexing}{anaptyss.com/index-ai}{Ensemble document indexing. OCR on combined-scan banking documents resolved by per-page majority voting across parallel agents.}
+\vspace{1pt}
+\begin{itemize}[itemsep=-1.5mm, leftmargin=0.6cm, topsep=1pt]
+\resitem{Built ensemble multi-agent document indexing system combining OCR on combined-scan banking documents with N parallel classification and segmentation agents per page}
+\resitem{Resolved per-page classification via majority voting, achieving \metric{98\% accuracy} on synthetic silver dataset across diverse banking document types}
 \end{itemize}
 
-\vspace{\blockgap}
-\experienceheader{Research Intern -- Multimodal Emotion AI}{May 2023 -- Jun 2023}{I'mBesideYou, Japan $|$ \textit{Awarded Letter of Recommendation}}
+\companydivider
 
-\vspace{\headertolist}
-\begin{itemize}[itemsep=-1mm, leftmargin=*]
-\resitem{Developed \textbf{multimodal late-fusion architecture} combining \textbf{BERT (text)} and \textbf{Wav2Vec2.0 (audio)} for inner emotion recognition, achieving \textbf{93\% accuracy} on Japanese emotional speech dataset}
-\resitem{Implemented \textbf{ROI-based facial landmark extraction} pipeline for video analysis with temporal modeling, achieving \textbf{0.91 micro-F1} and reducing false positives by 23\%}
+% RIPIK.AI
+\noindent\textbf{\Large RIPIK.AI} \hfill \textbf{Jun 2024 -- Oct 2024}\\[-1pt]
+\textcolor{darkgrey}{\textbf{ML Engineer -- Computer Vision \& Optimization} $|$ Industrial AI Solutions}
+\vspace{2pt}
+
+\begin{itemize}[itemsep=-1.5mm, leftmargin=*, topsep=1pt]
+\resitem{Compressed \tech{Segment Anything Model (SAM)} for edge deployment using \tech{ONNX quantization} and structured pruning, reducing VRAM by \metric{43\%} and inference latency by \metric{32\%} while maintaining \metric{95\% accuracy}}
+\resitem{Deployed production \tech{YOLOv8} fire detection system on AWS EC2 with real-time video processing, achieving \metric{85\% mAP@50} through synthetic data augmentation and temporal consistency filtering}
+\resitem{Built hybrid optimization engine combining Genetic Algorithms and Linear Programming for manufacturing scheduling, increasing client operational efficiency by \metric{18\%} and net profit by \metric{5\%}}
+\resitem{Implemented \tech{MLOps} pipeline with Docker and AWS for model versioning, A/B testing, and automated deployment}
+\end{itemize}
+
+\companydivider
+
+% I'MBESIDEYOU
+\noindent\textbf{\Large I'MBESIDEYOU} \hfill \textbf{May 2023 -- Jun 2023}\\[-1pt]
+\textcolor{darkgrey}{\textbf{Research Intern -- Multimodal Emotion AI} $|$ Research Internship (Awarded Letter of Recommendation)}
+\vspace{2pt}
+
+\begin{itemize}[itemsep=-1.5mm, leftmargin=*, topsep=1pt]
+\resitem{Developed multimodal late-fusion architecture combining \tech{BERT} (text) and \tech{Wav2Vec2.0} (audio) for inner emotion recognition, achieving \metric{93\% accuracy} on Japanese emotional speech dataset}
+\resitem{Implemented ROI-based facial landmark extraction pipeline for video analysis with temporal modeling, achieving \metric{0.91 micro-F1} and reducing false positives by \metric{23\%}}
 \resitem{Conducted ablation studies on fusion strategies (early vs. late) and published findings in internal research reports}
 \end{itemize}
 
 % ========== RESEARCH EXPERTISE ==========
 \section*{Research Expertise}
 
-\vspace{-3pt}
+\vspace{-2pt}
 \begin{itemize}[itemsep=1pt, leftmargin=*, label={}]
-\item \textbf{AI/ML \& Agentic AI:} Multi-Agent Systems, Agentic AI, LLM Agents, Hierarchical Agent Orchestration, Agent Memory (Session, Episodic, Semantic), Context Engineering, Long-Running Workflows, Tool Calling, FastMCP, Model Context Protocol (MCP), Agent-to-Agent (A2A), RLHF (PPO, DPO, GRPO), Meta-Reinforcement Learning, World Models, RAG
-\item \textbf{LLM Training \& Alignment:} Supervised Fine-Tuning (SFT), Reward Modeling, Preference Optimization, LoRA, QLoRA, HuggingFace TRL, Synthetic Data Generation, LLM Evaluation
-\item \textbf{Frameworks \& Libraries:} PyTorch, TensorFlow, JAX, HuggingFace, TRL, PEFT, Gymnasium, LangChain, LangGraph, Google ADK, FastMCP, ONNX
-\item \textbf{Engineering \& Infrastructure:} GCP, Vertex AI, Kubernetes, Docker, AWS (EC2/S3), Redis, PostgreSQL, ChromaDB, SQL, Git, System Design, MLOps
+\item \textbf{AI/ML \& Agentic AI:} Multi-Agent Systems, Agentic AI, LLM Agents, Hierarchical Agent Orchestration, Agent Memory, Context Engineering, Long-Running Workflows, Tool Calling, \tech{FastMCP}, \tech{MCP}, \tech{A2A}, \tech{RLHF} (PPO, DPO, GRPO), Meta-Reinforcement Learning, World Models, RAG
+\item \textbf{LLM Training \& Alignment:} Supervised Fine-Tuning (SFT), Reward Modeling, Preference Optimization, \tech{LoRA}, \tech{QLoRA}, HuggingFace \tech{TRL}, Synthetic Data Generation, LLM Evaluation
+\item \textbf{Frameworks \& Libraries:} \tech{PyTorch}, TensorFlow, JAX, HuggingFace, TRL, PEFT, Gymnasium, LangChain, LangGraph, Google ADK, FastMCP, ONNX
+\item \textbf{Engineering \& Infrastructure:} GCP, \tech{Vertex AI}, Kubernetes, Docker, AWS (EC2/S3), Redis, PostgreSQL, ChromaDB, SQL, Git, System Design, MLOps
 \end{itemize}
 
 % ========== RESEARCH & PROJECTS ==========
 \section*{Research \& Key Projects}
 
 \noindent\textbf{\large MAP-Boosting: Multi-Agent Prompt Optimization} \hfill \textit{Under Review}
-\vspace{-2pt}
-\begin{itemize}[itemsep=-1mm, leftmargin=*]
-\resitem{Proposed novel framework treating prompt optimization as \textbf{pseudo-gradient descent over discrete instruction space} using ensemble of specialized agents with weighted aspect-based feedback}
-\resitem{Designed \textbf{boosting-inspired failure mode prioritization} mechanism (frequency/complexity-weighted) to systematically address domain-specific weaknesses in LLM reasoning}
-\resitem{Achieved \textbf{SOTA performance}: \textbf{+11.7\% on AIME 2024}, \textbf{+10.6\% on SWE-bench Verified}, \textbf{+8.5\% on LiveCodeBench}, outperforming DSPy and OPRO baselines by significant margins}
-\resitem{Developed an \textbf{automated LLM evaluation framework} combining benchmark-driven assessment, synthetic test generation, reward-based optimization, and iterative feedback loops for systematic evaluation of agent reasoning and prompt optimization}
+\vspace{-1pt}
+\begin{itemize}[itemsep=-1.5mm, leftmargin=*, topsep=1pt]
+\resitem{Proposed novel framework treating prompt optimization as pseudo-gradient descent over discrete instruction space using ensemble of specialized agents with weighted aspect-based feedback}
+\resitem{Designed boosting-inspired failure mode prioritization mechanism to systematically address domain-specific weaknesses in LLM reasoning}
+\resitem{Achieved SOTA performance: \metric{+11.7\% on AIME 2024}, \metric{+10.6\% on SWE-bench Verified}, \metric{+8.5\% on LiveCodeBench}, outperforming DSPy and OPRO baselines}
+\resitem{Developed an automated LLM evaluation framework combining benchmark-driven assessment, synthetic test generation, reward-based optimization, and iterative feedback loops}
 \end{itemize}
 
-% Fix 8: inter-project spacing via \blockgap
-\vspace{\blockgap}
+\vspace{3pt}
 \noindent\textbf{\large End-to-End RLHF Pipeline for LLM Alignment} \hfill \textit{Independent Research}
-\vspace{-2pt}
-\begin{itemize}[itemsep=-1mm, leftmargin=*]
-\resitem{Built end-to-end \textbf{LLM post-training pipeline} implementing \textbf{SFT}, \textbf{Reward Modeling}, \textbf{PPO}, \textbf{DPO}, and \textbf{GRPO} using \textbf{HuggingFace TRL}, with parameter-efficient adaptation via \textbf{LoRA} and \textbf{QLoRA}}
-\resitem{Trained reward model on \textbf{Anthropic HH-RLHF dataset} using \textbf{Bradley-Terry loss}, achieving 87\% agreement with human preferences and 0.82 rank correlation}
-\resitem{Optimized policy with \textbf{PPO + adaptive KL-divergence penalties} to prevent reward hacking and mode collapse, improving helpfulness scores by 34\% while maintaining safety}
+\vspace{-1pt}
+\begin{itemize}[itemsep=-1.5mm, leftmargin=*, topsep=1pt]
+\resitem{Built end-to-end LLM post-training pipeline implementing SFT, Reward Modeling, PPO, DPO, and GRPO using \tech{HuggingFace TRL}, with parameter-efficient adaptation via \tech{LoRA} and \tech{QLoRA}}
+\resitem{Trained reward model on Anthropic HH-RLHF dataset using Bradley-Terry loss, achieving \metric{87\% agreement} with human preferences and \metric{0.82 rank correlation}}
+\resitem{Optimized policy with PPO + adaptive KL-divergence penalties, improving helpfulness scores by \metric{34\%} while maintaining safety}
 \end{itemize}
 
-% Fix 8: inter-project spacing via \blockgap
-\vspace{\blockgap}
+\vspace{3pt}
 \noindent\textbf{\large \href{https://drive.google.com/file/d/1BrcnbHcBg0XTYbEOrtGb9T_JFZIXOMl0/view?usp=drive_link}{RAG-Based Code Visualization System}} \hfill \textit{Jan 2025}
-\vspace{-2pt}
-\begin{itemize}[itemsep=-1mm, leftmargin=*]
-\resitem{Built \textbf{Retrieval-Augmented Generation system} with \textbf{ChromaDB} and \textbf{Gemini 2.0} to generate complex Manim animation code from natural language mathematical descriptions}
-\resitem{Designed \textbf{hierarchical chunking strategy} with semantic overlap to handle long contexts, enabling generation of mathematically accurate visualizations for calculus, linear algebra, and probability theory}
+\vspace{-1pt}
+\begin{itemize}[itemsep=-1.5mm, leftmargin=*, topsep=1pt]
+\resitem{Built Retrieval-Augmented Generation system with ChromaDB and Gemini 2.0 to generate complex Manim animation code from natural language mathematical descriptions}
+\resitem{Designed hierarchical chunking strategy with semantic overlap to handle long contexts for calculus, linear algebra, and probability theory}
 \end{itemize}
 
-% Fix 8: inter-project spacing via \blockgap
-\vspace{\blockgap}
+\vspace{3pt}
 \noindent\textbf{\large \href{https://docs.google.com/presentation/d/1-yBuJ45td7aBbAyVCF8HJqzPo_EqwTZV/edit?usp=drive_link&ouid=115684259765063232887&rtpof=true&sd=true}{Tumor Detection on Whole Slide Images (WSI)}} \hfill \textit{M.Sc. Project, IIT Bombay}
-\vspace{-2pt}
-\begin{itemize}[itemsep=-1mm, leftmargin=*]
-\resitem{Fine-tuned \textbf{KimiaNet} (histopathology-pretrained CNN) with DenseNet-121 backbone for multi-organ tumor detection on gigapixel WSIs, achieving 89\% AUC on test set}
-\resitem{Engineered preprocessing pipeline with \textbf{Reinhard color normalization} and \textbf{adaptive patch extraction}, enabling robust cross-organ generalization across kidney, breast, and colon tissues}
+\vspace{-1pt}
+\begin{itemize}[itemsep=-1.5mm, leftmargin=*, topsep=1pt]
+\resitem{Fine-tuned KimiaNet with DenseNet-121 backbone for multi-organ tumor detection on gigapixel WSIs, achieving \metric{89\% AUC} on test set}
+\resitem{Engineered preprocessing pipeline with Reinhard color normalization and adaptive patch extraction across kidney, breast, and colon tissues}
 \end{itemize}
 
 % ========== ACHIEVEMENTS ==========
 \section*{Scholastic Achievements}
 
-\vspace{-3pt}
-\begin{itemize}[itemsep=0mm, leftmargin=*]
+\vspace{-2pt}
+\begin{itemize}[itemsep=-1mm, leftmargin=*, topsep=1pt]
 \resitem{\textbf{All India Rank 22} in GATE Statistics 2023 among 5,000+ candidates}
 \resitem{\textbf{All India Rank 69} in ISI M.Stat Entrance Examination 2022}
-\resitem{\textbf{University Topper} in B.Sc. Statistics with \textbf{9.18/10 CGPA} at Shivaji University}
 \resitem{Secured \textbf{97.8 percentile} in IIT JAM Statistics 2022}
 \end{itemize}
 
